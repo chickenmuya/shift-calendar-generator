@@ -3,6 +3,43 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- Google tag (gtag.js) · 방문자 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6SFDD7QLC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6SFDD7QLC7');
+</script>
+<script>
+/* 가벼운 클릭 이벤트 추적: gtag가 없으면 조용히 넘어간다. */
+(function(){
+  function track(name, params){
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+  window.cmTrack = track;
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (href.indexOf('ctee.kr') !== -1) { track('store_click', {store: 'ctee', link_url: href, link_text: label}); return; }
+      if (href.indexOf('kmong.com') !== -1) { track('store_click', {store: 'kmong', link_url: href, link_text: label}); return; }
+      if (href.indexOf('shift-pay-calculator') !== -1) { track('tool_switch', {to_tool: 'shift-pay-calculator'}); return; }
+      if (href.indexOf('shift-calendar-generator') !== -1) { track('tool_switch', {to_tool: 'shift-calendar-generator'}); return; }
+    }
+    var b = t && t.closest ? t.closest('button') : null;
+    if (b) {
+      if (b.id === 'dlIcs') { track('export_ics'); return; }
+      if (b.id === 'copyText') { track('copy_schedule'); return; }
+      if (b.id === 'dlPng') { track('export_png'); return; }
+      if (b.id === 'applyPattern') { track('shift_pattern', {preset: 'custom'}); return; }
+      if (b.hasAttribute('data-preset')) { track('shift_pattern', {preset: b.getAttribute('data-preset')}); return; }
+    }
+  }, true);
+})();
+</script>
 <title>교대근무 패턴 캘린더 생성기 | 주야비휴·2교대·3교대 월별 근무표 무료</title>
 <meta name="description" content="2조 2교대(주야비휴), 3조·4조 2교대, 4조 3교대, 격일제 패턴을 고르면 월별 근무표 달력이 바로 만들어집니다. 아이폰·구글 캘린더에 넣을 .ics 파일과 카톡 공유용 이미지까지 무료로 내려받으세요." />
 <meta name="author" content="치킨무야" />
