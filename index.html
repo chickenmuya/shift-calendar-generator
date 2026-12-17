@@ -26,7 +26,7 @@
       var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
       if (href.indexOf('ctee.kr') !== -1) { track('store_click', {store: 'ctee', link_url: href, link_text: label}); return; }
       if (href.indexOf('kmong.com') !== -1) { track('store_click', {store: 'kmong', link_url: href, link_text: label}); return; }
-      var cmTools = ['shift-pay-calculator','shift-calendar-generator','rent-tax-refund-calculator','jeonse-wolse-calculator','qr-card-generator','salary-severance-calculator','youth-housing-checker'];
+      var cmTools = ['shift-pay-calculator','shift-calendar-generator','rent-tax-refund-calculator','jeonse-wolse-calculator','qr-card-generator','salary-severance-calculator','youth-housing-checker','freelancer-tax-refund-calculator'];
       for (var ti = 0; ti < cmTools.length; ti++) { if (href.indexOf(cmTools[ti]) !== -1) { track('tool_switch', {to_tool: cmTools[ti]}); return; } }
     }
     var b = t && t.closest ? t.closest('button') : null;
@@ -429,7 +429,7 @@
 <!-- 공통 상단 내비 (1~5호 동일 · 현재 페이지 제외 4개) -->
 <header class="cmtop">
   <div class="cmtop-in">
-    <a class="cmtop-brand" href="https://chickenmuya.github.io/"><i></i>무료 계산기 <span>직장·생활 7종</span></a>
+    <a class="cmtop-brand" href="https://chickenmuya.github.io/"><i></i>무료 계산기 <span>직장·생활 8종</span></a>
     <nav class="cmtop-nav" aria-label="다른 무료 도구">
       <a href="https://chickenmuya.github.io/shift-pay-calculator/" title="교대·알바 주휴·연장·야간수당 계산기">1호 수당 계산</a>
       <a href="https://chickenmuya.github.io/rent-tax-refund-calculator/" title="월세·연말정산 환급 계산기">3호 연말정산</a>
@@ -437,6 +437,7 @@
       <a href="https://chickenmuya.github.io/qr-card-generator/" title="QR코드·와이파이 카드 생성기">5호 QR 카드</a>
       <a href="https://chickenmuya.github.io/salary-severance-calculator/" title="연봉 실수령액·퇴직금·실업급여 계산기">6호 실수령액</a>
       <a href="https://chickenmuya.github.io/youth-housing-checker/" title="청년월세지원·버팀목 전세대출 자가진단기">7호 청년주거</a>
+      <a href="https://chickenmuya.github.io/freelancer-tax-refund-calculator/" title="3.3% 프리랜서·알바 세금 환급 계산기">8호 프리랜서 세금</a>
     </nav>
   </div>
 </header>
@@ -563,13 +564,13 @@
       <h2>이렇게 계산해요</h2>
       <p>기준일의 근무조를 패턴 <b>1일차</b>로 놓고, 하루에 한 칸씩 순서대로 반복합니다. 예를 들어 <b>주야비휴</b>는 4일마다 같은 근무조가 돌아옵니다.</p>
       <p>달 중간에 교대 패턴이 바뀌면 기준일을 그 근무일로 다시 맞춰 주세요. 5조 3교대처럼 긴 주기도 <b>직접 입력</b>으로 만들 수 있어요.</p>
-      <div class="sign"><span>생활 계산기 7종</span><span>설치 없이 무료로 씁니다</span></div>
+      <div class="sign"><span>생활 계산기 8종</span><span>설치 없이 무료로 씁니다</span></div>
     </section>
 
   </div>
   <!-- 공통 · 같이 쓰면 편한 도구 (1~5호 동일 · 5개 전체) -->
   <section class="cmtools" aria-labelledby="cmtools-h">
-    <h2 id="cmtools-h">같이 쓰면 편한 도구 <span>무료 계산기 7종</span></h2>
+    <h2 id="cmtools-h">같이 쓰면 편한 도구 <span>무료 계산기 8종</span></h2>
     <p class="cmtools-desc">회원가입·설치 없이 브라우저에서 바로 쓰고, 입력한 값은 서버로 보내지 않습니다.</p>
     <ul>
     <li><a href="https://chickenmuya.github.io/shift-pay-calculator/"><b>1호 · 주휴·연장·야간수당 계산기</b><small>시급만 넣으면 주휴·야간수당과 세후 월급까지 10초</small></a></li>
@@ -579,6 +580,8 @@
     <li><a href="https://chickenmuya.github.io/qr-card-generator/"><b>5호 · QR·와이파이 카드 생성기</b><small>와이파이·링크·명함 QR을 카드 이미지로 저장</small></a></li>
     <li><a href="https://chickenmuya.github.io/salary-severance-calculator/"><b>6호 · 연봉 실수령액·퇴직금·실업급여</b><small>4대보험·간이세액표로 세후 월급, 퇴직금, 구직급여까지</small></a></li>
     <li><a href="https://chickenmuya.github.io/youth-housing-checker/"><b>7호 · 청년월세지원·버팀목 자가진단</b><small>2026년 소득·재산·보증금 기준으로 적격 여부와 예상 한도</small></a></li>
+    <li><a href="https://chickenmuya.github.io/freelancer-tax-refund-calculator/"><b>8호 · 3.3% 프리랜서 세금 환급</b><small>단순경비율·소득공제·지방소득세까지 반영한 5월 환급액</small></a></li>
+
 
 
     </ul>
